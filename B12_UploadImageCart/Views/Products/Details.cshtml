@@ -1,0 +1,55 @@
+﻿@model B12_UploadImageCart.Models.Product
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div>
+    <a href="/" style="color: black; text-decoration: none;"
+       onmouseover="this.style.color = 'green';"
+       onmouseout="this.style.color = 'black';">
+        Trang chủ
+    </a>
+    &gt;
+    <span style="color: black;"
+          onmouseover="this.style.color = 'green';"
+          onmouseout="this.style.color = 'black';">
+        @Model.Name
+    </span>
+</div>
+
+<div style="font-size: 25px; font-weight: bold; display: inline-block;">
+    @Model.Name
+    <hr style="margin: 10px; border: 3px solid #001100; width: 100px;" />
+</div>
+<div style="display: flex;">
+    <div style="flex: 1; margin: 0; padding: 0;">
+        <img src="~/Images/@Model.Image" style="width: 350px; height: 350px; border: 1px solid #ccc; padding: 10px;" />
+    </div>
+    <div style="display: flex; flex-direction: column; padding: 10px;">
+        <div style="flex: 2; margin: 0; padding: 0;">
+            <h2>Description</h2>
+            <p>@Model.Description</p>
+        </div>
+        <div>
+            <div style="font-size: 20px; color : red; font-weight: bold; margin-top: 20px;">
+                @Html.Label("Giá tiền:", new { style = "color: black; padding-right: 10px;" })@Model.Price.ToString("N0") ₫
+            </div>
+
+            @if (User.Identity.IsAuthenticated)
+            {
+                <a href="/Cart/Add/@Model.ProId"
+                   class="btn btn-outline-success"
+                   style="margin-top: 10px;">Thêm vào giỏ hàng</a>
+            }
+            else
+            {
+                <a href="/Account/Login"
+                   class="btn btn-outline-success"
+                   style="margin-top: 10px;">Thêm vào giỏ hàng</a>
+            }
+        </div>
+    </div>
+</div>
+
+

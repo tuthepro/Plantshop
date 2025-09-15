@@ -1,0 +1,35 @@
+﻿@model B12_UploadImageCart.Models.Product
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+
+<h2>Xóa sản phẩm</h2>
+<p>Bạn có chắc chắn muốn xóa sản phẩm này không?</p>
+<div>
+    <dl class="dl-horizontal">
+        <dt>Tên sản phẩm:</dt>
+        <dd>@Model.Name</dd>
+        <dt>Mô tả:</dt>
+        <dd>@Model.Description</dd>
+        <dt>Giá:</dt>
+        <dd>@Model.Price đồng</dd>
+        <dt>Hình ảnh:</dt>
+        <dd>
+            @if (!string.IsNullOrEmpty(Model.Image))
+            {
+                <img src="~/Images/@Model.Image" width="150px" />
+            }
+            else
+            {
+                <img src="~/Images/noimage.jpg" width="150px" />
+            }
+        </dd>
+    </dl>
+</div>
+@using (Html.BeginForm("Delete", "Product", new { id = Model.ProId }, FormMethod.Post))
+{
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a href="@Url.Action("Index", "Product")" class="btn btn-secondary">Hủy</a>
+}

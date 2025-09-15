@@ -1,0 +1,52 @@
+﻿@model B12_UploadImageCart.ViewModel.Register
+
+@{
+    ViewBag.Title = "Xóa người dùng";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayoutPage.cshtml";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div>
+    <h4>Xác nhận xóa người dùng</h4>
+    <hr />
+    <table class="table table-bordered">
+        <tbody>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.Name)</th>
+                <td>@Html.DisplayFor(m => m.Name)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.Email)</th>
+                <td>@Html.DisplayFor(m => m.Email)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.PhoneNumber)</th>
+                <td>@Html.DisplayFor(m => m.PhoneNumber)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.Address)</th>
+                <td>@Html.DisplayFor(m => m.Address)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.City)</th>
+                <td>@Html.DisplayFor(m => m.City)</td>
+            </tr>
+            <tr>
+                <th>@Html.DisplayNameFor(m => m.Birthday)</th>
+                <td>@(Model.Birthday.HasValue ? Model.Birthday.Value.ToString("yyyy-MM-dd") : "Không có thông tin")</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div>
+    <h4>Bạn có chắc chắn muốn xóa người dùng này?</h4>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    @Html.ActionLink("Hủy", "Index", null, new { @class = "btn btn-secondary" })
+}

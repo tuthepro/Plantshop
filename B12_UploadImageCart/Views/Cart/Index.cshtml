@@ -1,0 +1,97 @@
+﻿@model List<B12_UploadImageCart.Models.Cart>
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_LayoutPage1.cshtml";
+}
+
+<div>
+    <a href="/" style="color: black; text-decoration: none;"
+       onmouseover="this.style.color = 'green';"
+       onmouseout="this.style.color = 'black';">
+        Trang chủ
+    </a>
+    &gt;
+    <span style="color: black;"
+          onmouseover="this.style.color = 'green';"
+          onmouseout="this.style.color = 'black';">
+        @ViewBag.Title
+    </span>
+</div>
+
+@{
+    var successMessage = TempData["Message"] as string;
+}
+
+@if (!string.IsNullOrEmpty(successMessage))
+{
+    <div style="padding: 10px; background-color: lightgreen; color: green; border: 1px solid green; margin-bottom: 10px; ">
+        @successMessage
+    </div>
+}
+
+<h2>@ViewBag.Title</h2>
+<hr style="margin: 10px; border: 3px solid black; width: 100px;" />
+
+<table class="table table-bordered border-dark">
+    <thead class="table table-info" , style="text-align: center; font-weight: bold;">
+        <tr class="border-dark">
+            <th>STT</th>
+            <td>Name</td>
+            <td>Quantity</td>
+            <td>Tol. Price</td>
+            <td>Delete</td>
+        </tr>
+    </thead>
+    <tbody style="text-align: center;">
+        @{int i = 1; int totPrice = 0;}
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@i</td>
+                <td>@item.Product.Name</td>
+                <td>
+                    @using (Html.BeginForm("UpdateQuantity", "Cart", FormMethod.Get))
+                    {
+                        <input type="number" value="@item.Quantity" name="quan" min="1" style="width: 70px;" />
+                        <input type="hidden" name="proid" value="@item.ProId" />
+                        <input type="submit" value="Update" class="btn btn-primary" />
+                    }
+                </td>
+                <td>
+                    @{
+                        int Price = item.Quantity * (int)item.Product.Price;
+                        totPrice += Price;
+                        i++;
+                    }
+                    @Price.ToString("N0") đồng
+                </td>
+                <td>
+                    <div>
+                        <a href="/Cart/Delete/@item.ProId">
+                            <img src="~/Images/trash-icon.png" style="vertical-align: middle; width: 35px; height: 35px;" />
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        }
+        <tr>
+            <td colspan="3" style="font-weight: bold;">Tổng tiền</td>
+            <td colspan="2" class="text-center fw-bold">@totPrice.ToString("N0") đồng</td>
+        </tr>
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <div style="font-weight: bold; color: white;">
+        <button type="submit" class="btn btn-success" disabled>Thanh toán</button>
+    </div>
+}
+else
+{
+    @Html.ActionLink("Thanh toán", "Checkout", null, new { @class = "btn btn-success" })
+}
+
+
+

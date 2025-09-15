@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.7.1.js"
+            integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.21.0/jquery.validate.min.js" integrity="sha512-KFHXdr2oObHKI9w4Hv1XPKc898mE4kgYx58oqsc/JqqdLMDI4YjOLzom+EMlW8HFUd0QfjfAvxSL6sEq/a42fQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/4.0.0/jquery.validate.unobtrusive.min.js" integrity="sha512-xq+Vm8jC94ynOikewaQXMEkJIOBp7iArs3IhFWSWdRT3Pq8wFz46p+ZDFAR7kHnSFf+zUv52B3prRYnbDRdgog==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style>
+        .field-validation-error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+        <div>
+            <header style="height: 35px; background-color: #66CC00; text-align: center; line-height: 35px; color: white;">
+                <p>Trường Đại học Công Thương TP.HCM</p>
+            </header>
+        </div>
+        <nav class="navbar navbar-expand-lg" style="background-color: @*#66CC00*@ white; width: 100%; height: 100px">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="/">
+                    <img src="~/Images/web-ban-cay-canh.jpg"
+                         alt="" style="height: 100px; width: 100px;" />
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/">Trang chủ</a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li>
+
+                            @using (Html.BeginForm("Index", "Search", FormMethod.Get, new { style = "display: flex; position: relative; width: 400px;" }))
+                            {
+                                @Html.TextBox("search", ViewBag.Search as string, new { @class = "form-control", placeholder = "Từ khoá", style = "font-style: italic; width: 400px; border-radius: 25px; padding-right: 50px;" })
+                                <button type="submit" style="padding: 0; border: none; border-radius: 30px; position: absolute; right: 20px; top: 50%; transform: translateY(-50%)">
+                                    <img style="height: 25px;" src="~/Images/search-icon.jpg">
+                                </button>
+                            }
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav mb-2 mb-lg-0">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li>
+                                <a href="/Cart">
+                                    <img src="~/Images/cart-icon.jpg" style="margin-left: 50px; width: 35px; height: 35px;" />
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Cart">Giỏ hàng</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li>
+                                <a href="/Account/Login?returnUrl=/Cart">
+                                    <img src="~/Images/cart-icon.jpg" style="margin-left: 50px; width: 35px; height: 35px;" />
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Account/Login?returnUrl=/Cart">Giỏ hàng</a>
+                            </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav ml-auto mb-2 mb-lg-0">
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Account/Logout">Logout</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item" style="display: inline">
+                                <a class="nav-link" href="/Account/Login" style="display: inline">Login</a>
+                                <span>|</span>
+                                <a class="nav-link" href="/Account/Register" style="display: inline">Sign up</a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <hr style="border: 1px solid #001100; width: 100%; margin: 3px;" />
+        @*@if (User.Identity.IsAuthenticated)
+            {
+                <h1>Hello @User.Identity.Name</h1>
+            }*@
+
+        <!-- SideBar -->
+    <div class="flex-grow-1">
+
+        <div style="display: flex;">
+            <div style="width: 250px; border: 1px solid #ccc; display: inline-block;">
+                <div style="background-color: #00CC00; color: white; padding: 10px; font-weight: bold; display: flex; align-items: center;">
+                    <a href="#" style="text-decoration: none; color: white;">DANH MỤC SẢN PHẨM</a>
+                </div>
+                <div style="padding: 10px; border-bottom: 1px solid #ccc">
+                    <a href="/Products/Index?category=Cây cảnh phong thuỷ" style="text-decoration: none; color: black;">Cây cảnh phong thuỷ</a>
+                </div>
+                <div style="padding: 10px; border-bottom: 1px solid #ccc">
+                    <a href="/Products/Index?category=Cây cảnh để bàn" style="text-decoration: none; color: black;">Cây cảnh để bàn</a>
+                </div>
+                <div style="padding: 10px; border-bottom: 1px solid #ccc">
+                    <a href="/Products/Index?category=Cây cảnh thuỷ sinh" style="text-decoration: none; color: black;">Cây cảnh thuỷ sinh</a>
+                </div>
+                <div style="padding: 10px; border-bottom: 1px solid #ccc">
+                    <a href="/Products/Index?category=Cây cảnh sen đá" style="text-decoration: none; color: black;">Cây cảnh sen đá</a>
+                </div>
+                <div style="padding: 10px; border-bottom: 1px solid #ccc">
+                    <a href="/Products/Index?category=Cây cảnh xương rồng" style="text-decoration: none; color: black;">Cây cảnh xương rồng</a>
+                </div>
+            </div>
+
+
+            <div style="flex: 1; padding: 20px;">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+    <footer class="p-0 text-white" id="tempaltemo_footer" style="background-color: #000022; padding: 10px; text-align: justify-all;">
+        <div class="container container-fluid">
+            <div class="row">
+                <div class="col-md-4 pt-5">
+                    <h3 class="text-success border-bottom pb-3 border-light">ĐỒ ÁN WEB</h3>
+                    <ul class="list-unstyled">
+                        <li>Web bán cây cảnh</li>
+
+                    </ul>
+                </div>
+
+                <div class="col-md-4 pt-5">
+                    <h3 class="text-success border-bottom pb-3 border-light">Thành viên nhóm</h3>
+                    <ul class="list-unstyled">
+                        <li>Bùi Thanh Trường</li>
+                        <li>Lê Anh Tú</li>
+                        <li>Lê Thái Toàn</li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 pt-5">
+                    <h3 class="text-success border-bottom pb-3 border-light">Đinh Nguyễn Trọng Nghĩa</h3>
+                    <ul class="list-unstyled">
+                        <li>Giảng viên lớp 24160111</li>
+                        <li>Môn thiết kế Web</li>
+                        <li>Đại học Công Thương TPHCM</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.min.js" integrity="sha384-cuYeSxntonz0PPNlHhBs68uyIAVpIIOZZ5JqeqvYYIcEL727kskC66kF92t6Xl2V" crossorigin="anonymous"></script>
+</body>
+
+</html>

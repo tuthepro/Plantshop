@@ -1,0 +1,49 @@
+﻿@model B12_UploadImageCart.Models.Product
+@{
+    ViewBag.Title = "Thêm sản phẩm";
+}
+
+<h2 class="text-center">@ViewBag.Title</h2>
+
+@using (Html.BeginForm("Create", "Product", new {area="Admin"},FormMethod.Post))
+{
+    <div class="row my-2">
+        <div class="col-md-2"></div>
+        <div class="col-md-6">
+            @Html.LabelFor(model => model.Name, "Tên sản phẩm")
+            @Html.TextBoxFor(model => model.Name, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Name)
+        </div>
+    </div>
+    <div class="row my-2">
+        <div class="col-md-2"></div>
+        <div class="col-md-6">
+            @Html.LabelFor(model => model.Description, "Mô tả")
+            @Html.TextBoxFor(model => model.Description, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Description)
+        </div>
+    </div>
+    <div class="row my-2">
+        <div class="col-md-2"></div>
+        <div class="col-md-6">
+            @Html.LabelFor(model => model.Price, "Giá")
+            @Html.TextBoxFor(model => model.Price, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Price)
+        </div>
+    </div>
+    <div class="row my-2">
+        <div class="col-md-2"></div>
+        <div class="col-md-6">
+            @Html.LabelFor(model => model.Image, "Ảnh SP")
+            <input type="file" name="imageFile" id="imageFile" class="form-control" />
+            @Html.ValidationMessageFor(model => model.Image)
+        </div>
+    </div>
+    <div class="row my-2">
+        <div class="col-md-2"></div>
+        <div class="col-md-6">
+            <input type="submit" value="Thêm sản phẩm" class="btn btn-primary" />
+        </div>
+    </div>
+}
+
